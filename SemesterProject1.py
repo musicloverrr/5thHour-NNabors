@@ -133,6 +133,7 @@ while (partyDict["Shadowheart"]["HP"] > 0) and enemyDict["Mindflayer"]["HP"] > 0
             damage = random.randint(1, partyDict["Shadowheart"]["Damage"])* 2
             enemyDict["Mindflayer"]["HP"] -= damage
             print(f"Hit! The hero deals {damage} damage. Mindflayer HP: {enemyDict['Mindflayer']['HP']}")
+
         else:
             print("Shadowheart missed!")
 
@@ -146,18 +147,37 @@ while (partyDict["Shadowheart"]["HP"] > 0) and enemyDict["Mindflayer"]["HP"] > 0
             elif e_d20 == 20:
                 damage = random.randint(1, enemyDict["Mindflayer"]["Damage"])* 2
                 partyDict["Shadowheart"]["HP"] -= damage
-                print(f"Critical hit! The enemy deals {damage} damage. Shadowheart HP: {enemyDict['Mindflayer']['HP']}")
+                print(f"Critical hit! The enemy deals {e_damage} damage. Shadowheart HP: {enemyDict['Mindflayer']['HP']}")
             elif e_attack >= partyDict["Shadowheart"]["AC"]:
                 e_damage = random.randint(1, enemyDict["Mindflayer"]["Damage"])* 2
                 partyDict["Shadowheart"]["HP"] -= e_damage
-                print(f"Hit! The enemy deals {damage} damage. Shadowheart HP: {partyDict['Shadowheart']['HP']}")
+                print(f"Hit! The enemy deals {e_damage} damage. Shadowheart HP: {partyDict['Shadowheart']['HP']}")
             else:
                 print("Mindflayer missed!")
 
-            if partyDict["Shadowheart"]["HP"] > 0:
-                d20 = random.randint(1,20)
-                attack_roll = d20 + partyDict["Shadowheart"]["AtkMod"]
-                print(f"Shadowheart rolls {d20} (total: {d20})")
+    if not hero_goes_first and partyDict["Shadowheart"]["HP"] > 0 and enemyDict["Mindflayer"]["HP"] > 0:
+        d20 = random.randint(1,20)
+        attack_roll = d20 + partyDict["Shadowheart"]["AtkMod"]
+        print(f"Hero rolls {d20} (total: {attack_roll})")
+
+        if d20 == 1:
+            print("Hero rolled a natural 1, so the hit was missed!")
+        elif d20 == 20:
+            damage = random.randint(1, partyDict["Shadowheart"]["Damage"])* 2
+            enemyDict["Mindflayer"]["HP"] -= damage
+            print(f"Critical hit! the hero deals {damage} damage. Mindflayer HP:{enemyDict['Mindflayer']['HP']}")
+        elif attack_roll >= enemyDict["Mindflayer"]["AC"]:
+            damage = random.randint(1, partyDict["Shadowheart"]["Damage"])* 2
+            enemyDict["Mindflayer"]["HP"] -= damage
+            print(f"Hit! The hero deals {damage} Mindflayer HP: {enemyDict['Mindflayer']['HP']}")
+
+        else:
+            print("Shadowheart missed!")
+
+    if partyDict["Shadowheart"]["HP"] > 0:
+        print("Shadowheart Wins!")
+    else:
+        print("Mindflayer Wins!")
 
 
 # 3. If the attack hits, roll damage and subtract it from the target's hit points.
